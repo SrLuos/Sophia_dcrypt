@@ -94,7 +94,7 @@ class NonSense(NotFound):
 
 INVERSO = {v: k for k, v in mi_unicode.items()}
 
-# ---------- utilidades ----------
+#-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-. Utilidades -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.
 
 def luoscode(c):
     if c not in mi_unicode:
@@ -114,7 +114,7 @@ def descomponer(lista):
 
 def dividir_en_grupos(digitos, n=3):
     return [digitos[i:i + n] for i in range(0, len(digitos), n)]
-
+#puta si lo lees
 def agrupar(lista):
     return [int("".join(map(str, g))) for g in lista]
 
@@ -140,13 +140,12 @@ def leer_unidades(pixeles, inicio, n_pixeles):
     return [c % 10 for px in pixeles[inicio:inicio + n_pixeles] for c in px]
 
 def calcular_pos(longitud, ancho, total, ultimo_r):
-    # Misma fórmula para cifrar y descifrar
     if total < 2 * longitud:
         raise NonSense("La imagen es demasiado pequeña para el mensaje y su semilla")
-    base = min(ultimo_r // 10 * 10, 240)   # no cambia al inyectar (solo toca unidades)
+    base = min(ultimo_r // 10 * 10, 240)
     return longitud + ((longitud * base) // ancho) % (total - 2 * longitud + 1)
 
-# ---------- cifrado / descifrado ----------
+#-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-. Cifrado -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-. 
 
 def encriptar(texto, ruta_plantilla, ruta_salida="DatosCifrados.png"):
     mensaje = [luoscode(c) for c in texto]
@@ -155,11 +154,11 @@ def encriptar(texto, ruta_plantilla, ruta_salida="DatosCifrados.png"):
     ancho, _ = plantilla.size
 
     digitos = descomponer(mensaje)
-    semilla = [1 + secrets.randbelow(2) for _ in digitos]   # 1 o 2
+    semilla = [1 + secrets.randbelow(2) for _ in digitos]
 
     cifrado = []
     for k, d in enumerate(digitos):
-        if d in (4, 5):             # sumar se saldría de 0-5: no se suma y la semilla marca 3
+        if d in (4, 5):
             semilla[k] = 3
             cifrado.append(d)
         else:
@@ -168,11 +167,13 @@ def encriptar(texto, ruta_plantilla, ruta_salida="DatosCifrados.png"):
     pos = calcular_pos(len(mensaje), ancho, len(pixeles), pixeles[-1][0])
 
     resultado = sumar(pixeles, dividir_en_grupos(cifrado))
-    resultado = sumar(resultado, dividir_en_grupos(semilla), pos)   # newColor final, no los bits
+    resultado = sumar(resultado, dividir_en_grupos(semilla), pos) #Aún más puta si lo borras
 
     final = Image.new("RGB", plantilla.size)
     final.putdata([tuple(p) for p in resultado])
     final.save(ruta_salida)              # PNG: sin pérdida
+
+#-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-. Descifrado -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.
 
 def desencriptar(ruta, longitud, ruta_output=None):
     imagen = Image.open(ruta).convert("RGB")
@@ -191,7 +192,7 @@ def desencriptar(ruta, longitud, ruta_output=None):
     except KeyError as e:
         raise NotFound(f"Código {e} sin carácter: ¿longitud o imagen incorrectas?")
 
-    if ruta_output is None:
+    if ruta_output is None: #Putona máxima :)
         return texto
     with open(ruta_output, "w", encoding="utf-8") as f:
         f.write(texto)
