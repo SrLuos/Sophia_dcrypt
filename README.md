@@ -7,12 +7,12 @@ Se puede usar tanto importándolo a otro programa como ejecutándolo como un arc
 Si se importa este proyecto a otro programa que lo necesite (como una página web o un gestor de contraseñas) tiene el mismo comportamiento que un módulo predetermiado de python.
 NOTA: En caso de error por que no encuentra el módulo cambia el nombre del archivo sin problemas
 
-from Sophia(2.0) import encriptar, desencriptar
 encriptar(texto, ruta_plantilla, ruta_salida="DatosCifrados.png")
-siendo texto el mensaje a encriptar, ruta_plantilla la ruta de la imágen donde vas a inyectar el mensaje y ruta_salida la ruta donde se guardará la imágen con los datos inyectados
 
-from Sophia(2.0) import encriptar, desencriptar
+texto siendo texto el mensaje a encriptar, ruta_plantilla la ruta de la imágen donde vas a inyectar el mensaje y ruta_salida la ruta donde se guardará la imágen con los datos inyectados
+
 desencriptar(ruta, longitud, ruta_output=None)
+
 siendo ruta la ruta de la imágen a desencriptar, la longitud el tamaño del mensaje en caracteres y la ruta_output si quieres que el mensaje se redirija a un archivo
 
 ## Ejecutado
